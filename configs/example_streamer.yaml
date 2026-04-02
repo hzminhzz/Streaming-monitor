@@ -1,0 +1,84 @@
+capture:
+  monitor: 1
+  region:
+    x: 100
+    y: 100
+    width: 1280
+    height: 720
+  interval_seconds: 1.0
+  with_cursor: false
+
+ocr:
+  backend: easyocr
+  languages: ["en"]
+  gpu: false
+  min_confidence: 0.25
+  fallback_backend: null
+  use_angle_cls: false
+
+preprocess:
+  default:
+    upscale: 2.0
+    grayscale: true
+    contrast_alpha: 1.3
+    contrast_beta: 0
+    threshold: true
+    threshold_value: 165
+    sharpen: true
+    blur: false
+  popup_high_contrast:
+    upscale: 2.0
+    grayscale: true
+    contrast_alpha: 1.5
+    contrast_beta: 5
+    threshold: true
+    threshold_value: 175
+    sharpen: true
+    blur: false
+
+inference:
+  persistence_frames: 2
+  alert_cooldown_seconds: 30
+  max_missing_frames: 4
+  long_keywords: ["long", "buy", "bought"]
+  short_keywords: ["short", "sell", "sold"]
+  flat_keywords: ["flat", "none", "0"]
+  unknown_symbol: "UNKNOWN"
+
+alerts:
+  console: true
+  discord_webhook_url: ""
+  telegram_webhook_url: ""
+  save_artifacts: true
+
+storage:
+  artifact_root: artifacts
+  sqlite_path: artifacts/stream_tracker.db
+  save_roi_crops: true
+  save_preprocessed_rois: true
+
+rois:
+  symbol:
+    x: 850
+    y: 70
+    width: 140
+    height: 40
+    preprocess_profile: default
+  position:
+    x: 840
+    y: 120
+    width: 220
+    height: 60
+    preprocess_profile: default
+  pnl:
+    x: 840
+    y: 190
+    width: 220
+    height: 50
+    preprocess_profile: default
+  popup:
+    x: 500
+    y: 60
+    width: 260
+    height: 120
+    preprocess_profile: popup_high_contrast

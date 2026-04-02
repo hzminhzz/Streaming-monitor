@@ -1,0 +1,9 @@
+mss
+opencv-python-headless
+numpy
+easyocr
+PyYAML
+pydantic>=2
+requests
+rich
+pytest
